@@ -10,11 +10,11 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/books', [BookController::class, 'index']);
-Route::post('/books', [BookController::class, 'store']);
+// Resource Books
+Route::apiResource('/books', BookController::class);
 
-Route::get('/genres', [GenreController::class, 'index']);
-Route::post('/genres', [GenreController::class, 'store']);
+// Resource Genres
+Route::apiResource('/genres', GenreController::class);
 
-Route::get('/authors', [AuthorController::class, 'index']);
-Route::post('/authors', [AuthorController::class, 'store']);
+// Resource Authors
+Route::apiResource('/authors', AuthorController::class);
